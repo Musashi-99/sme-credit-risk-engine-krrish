@@ -1,0 +1,253 @@
+PROJECT CONTEXT:
+
+This is an SME Credit Risk Intelligence Engine prototype built using:
+
+FastAPI backend
+
+XGBoost model
+
+SHAP explainability
+
+Frontend dashboard
+
+Alerts + Portfolio monitoring
+
+Admin configuration panel
+
+Current issues:
+
+ROC-AUC ~ 0.51 (near random)
+
+Recall very low
+
+Dataset too small (400 samples)
+
+Alerts likely static
+
+No threshold optimization
+
+No stress testing
+
+No expected loss calculation
+
+Limited model transparency
+
+No architecture clarity
+
+Logo to be integrated
+
+GOAL:
+Upgrade this into a competition-ready, judge-proof, enterprise-grade prototype.
+
+SECTION 1: MODEL IMPROVEMENT
+
+Detect and fix class imbalance:
+
+Use scale_pos_weight in XGBoost
+
+Apply SMOTE or undersampling
+
+Ensure default rate 10–20%
+
+Add Stratified 5-Fold Cross Validation.
+
+Perform hyperparameter tuning (RandomizedSearch or GridSearch):
+
+max_depth
+
+learning_rate
+
+n_estimators
+
+subsample
+
+colsample_bytree
+
+Optimize for ROC-AUC (not accuracy).
+
+Implement threshold optimization:
+
+Test thresholds 0.1–0.9
+
+Choose threshold maximizing F1 score
+
+Output:
+
+ROC-AUC
+
+Precision
+
+Recall
+
+F1 Score
+
+Confusion Matrix
+
+ROC Curve plot
+
+Target:
+ROC-AUC >= 0.75 minimum.
+
+SECTION 2: DATASET UPGRADE
+
+Expand dataset to minimum 5000 samples.
+
+Use realistic distributions:
+
+Revenue: skewed distribution
+
+Debt-to-equity: log-normal
+
+Sector-based risk variation
+
+Create statistically coherent default labeling.
+
+Ensure financial ratios correlate logically with default probability.
+
+SECTION 3: MODEL TRANSPARENCY
+
+Add to Admin Dashboard:
+
+Confusion Matrix visualization
+
+ROC Curve
+
+Feature importance chart
+
+Default vs non-default count
+
+Train vs Test performance comparison
+
+Detect overfitting automatically.
+
+SECTION 4: ALERT SYSTEM REFACTOR
+
+Make alerts dynamic.
+
+Generate alerts when:
+
+Default probability increases > 5%
+
+Profit margin negative
+
+Cash flow ratio below threshold
+
+Default probability > 50% (Critical)
+
+30–50% (Warning)
+
+<30% (Info)
+
+Store alerts in SQLite database.
+Include timestamp + SME ID.
+
+SECTION 5: API IMPROVEMENT
+
+Create:
+
+POST /predict
+
+Return:
+
+default_probability
+
+risk_band
+
+shap_values
+
+confidence_score
+
+Log response time.
+Ensure Swagger docs clean.
+
+SECTION 6: PORTFOLIO RISK ENGINE
+
+Add:
+
+Expected Loss Calculation:
+
+Expected Loss = PD × LGD × Exposure
+
+Display:
+
+Portfolio Expected Loss
+
+Sector breakdown
+
+High-risk concentration
+
+SECTION 7: STRESS TESTING MODE
+
+Add macro simulation:
+
+Inputs:
+
+GDP shock %
+
+Interest rate increase %
+
+Sector stress %
+
+Outputs:
+
+Portfolio PD shift
+
+High-risk SME increase
+
+Expected loss change
+
+SECTION 8: LOGO INTEGRATION
+
+Integrate provided logo into:
+
+Top left sidebar
+
+Login page (if exists)
+
+Browser favicon
+
+Admin page header
+
+Ensure:
+
+Proper scaling
+
+Dark-mode optimized
+
+Professional positioning
+
+No distortion
+
+Responsive design
+
+SECTION 9: CLEANUP
+
+Remove hardcoded values.
+
+Ensure metrics dynamically update.
+
+Improve error handling.
+
+Ensure consistent risk band color logic.
+
+Refactor code for modularity.
+
+FINAL REQUIREMENT:
+
+After implementation:
+
+Print full model evaluation summary.
+
+Show improved ROC-AUC.
+
+Confirm alerts dynamic.
+
+Confirm API endpoint functional.
+
+Confirm stress test works.
+
+Confirm expected loss calculation accurate.
+
+Upgrade must not break existing UI structure.
+
+End of instructions.

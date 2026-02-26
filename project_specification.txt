@@ -1,0 +1,180 @@
+====================================================================
+AI-POWERED SME CREDIT RISK INTELLIGENCE & EARLY WARNING ENGINE
+MASTER PROJECT SPECIFICATION
+====================================================================
+
+
+==============================
+PRODUCT REQUIREMENT DOCUMENT
+==============================
+
+1. PROJECT OVERVIEW
+This system is designed for NBFCs and structured credit institutions to assess SME default risk, generate explainable credit scores, and monitor early warning signals post-disbursement.
+Target users include Credit Analysts, Risk Managers, and Investment Committees.
+
+2. BUSINESS GOALS
+• Reduce default probability through AI-driven predictive modeling
+• Improve capital allocation efficiency
+• Provide explainable risk transparency
+• Enable proactive early warning detection
+
+3. CORE FEATURES
+
+Must-Have:
+• SME Default Probability Prediction Engine
+• Risk Categorization (Low / Medium / High)
+• SHAP-based Explainability Dashboard
+• Portfolio-Level Risk Heatmap
+• Early Warning Anomaly Detection
+
+Nice-to-Have:
+• Suggested Interest Rate Band Recommendation
+• Risk Trend Forecasting
+
+4. PAGES / MODULES
+• Risk Scoring Dashboard
+• SME Profile Input & Evaluation Page
+• Portfolio Monitoring Page
+• Early Warning Alerts Panel
+• Admin Configuration Panel
+
+5. USER JOURNEY
+Step 1: Analyst inputs SME financial and behavioral data.
+Step 2: System generates default probability and risk category.
+Step 3: Explainability module displays feature contribution.
+Step 4: Loan approved and added to portfolio monitoring.
+Step 5: Early warning engine monitors anomalies and flags alerts.
+
+6. SUCCESS METRICS (KPIs)
+• Prediction Accuracy > 85%
+• ROC-AUC > 0.80
+• Reduction in portfolio delinquency rate
+• Average risk assessment time < 60 seconds
+
+
+==============================
+DESIGN DOCUMENT
+==============================
+
+1. VISUAL STYLE & MOOD
+Enterprise-grade dark dashboard UI inspired by modern analytics platforms.
+Premium, data-centric, high-contrast design.
+Mood: Professional, analytical, high-tech, investor-ready.
+
+2. COLOR PALETTE
+Primary Background: #0F0F14 (Deep Charcoal)
+Secondary Panels: #1A1A22 (Soft Dark Gray)
+Accent Gradient: Purple (#7B61FF) to Violet (#A855F7)
+Success Indicator: #22C55E (Green)
+Warning Indicator: #F59E0B (Amber)
+Danger Indicator: #EF4444 (Red)
+Text Primary: #FFFFFF
+Text Secondary: #A1A1AA
+
+3. TYPOGRAPHY
+Headings: Inter / SF Pro Display – Bold
+Body Text: Inter – Regular
+H1: 32–40px
+H2: 20–24px
+Body: 14–16px
+Numeric Metrics: Semi-bold with high contrast
+
+4. LAYOUT STRUCTURE
+• Left vertical navigation sidebar (fixed)
+• Top horizontal header with filters (Portfolio Filters)
+• Central analytics graph section (Risk Trend Visualization)
+• Lower card grid for SME risk summaries
+• Right-side panel for Early Warning Alerts
+• Responsive grid-based layout
+
+5. UI COMPONENTS
+Buttons:
+• Rounded corners (10px)
+• Gradient accent background
+
+Cards:
+• Dark elevated panels
+• Subtle shadow
+• Rounded 16px radius
+• Risk status badges with color coding
+
+Charts:
+• Smooth curved line charts
+• Solid primary line for actual risk
+• Dashed secondary line for predicted trend
+
+Data Dots:
+• Small circular indicators for anomaly markers
+
+6. PAGE-SPECIFIC DESIGN
+
+Risk Dashboard:
+• Large central portfolio risk graph
+• Date range selector at top
+
+SME Detail Page:
+• Profile summary card
+• Risk score displayed prominently
+• SHAP contribution bar visualization
+
+Portfolio View:
+• Grid layout of SME cards
+• Each card shows default probability, risk band, recent trend
+
+Early Warning Panel:
+• List-style alerts with timestamp
+• Color-coded risk escalation indicators
+
+
+==============================
+TECH STACK DOCUMENT
+==============================
+
+1. FRONTEND ARCHITECTURE
+Framework: Next.js 14 (React-based meta-framework)
+Reason: Server-side rendering, performance optimization, fast dashboard rendering.
+Styling: Tailwind CSS
+UI Components: shadcn/ui
+Charts: Recharts
+State Management: Zustand
+
+2. BACKEND ARCHITECTURE
+Framework: FastAPI (Python)
+API Structure: REST-based scoring endpoints
+Authentication: JWT-based secure authentication
+
+3. MACHINE LEARNING LAYER
+Model: Gradient Boosting (XGBoost or LightGBM)
+Explainability: SHAP
+Evaluation Metrics:
+• ROC-AUC
+• Precision-Recall
+• Accuracy
+Model Serving: FastAPI inference endpoint
+
+4. DATABASE & STORAGE
+Database: PostgreSQL
+Caching: Redis
+File Storage: AWS S3 (if cloud deployment)
+
+5. EARLY WARNING & MONITORING
+Anomaly Detection: Isolation Forest or statistical threshold monitoring
+Scheduler: Celery or FastAPI background tasks
+Alerting: Email notifications via SMTP service
+
+6. DEPLOYMENT & HOSTING
+Frontend Hosting: Vercel
+Backend Hosting: Render / AWS EC2
+Database Hosting: Supabase or AWS RDS
+CI/CD: GitHub Actions
+SSL & Security: HTTPS, environment variable secrets management
+
+7. DEVELOPMENT TOOLS
+Version Control: Git + GitHub
+Code Quality: ESLint, Prettier
+Containerization: Docker
+Documentation: Swagger (auto-generated via FastAPI)
+
+====================================================================
+END OF MASTER SPECIFICATION
+====================================================================

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+xgboost
+shap
+scikit-learn
+pandas
+numpy
+pyjwt
+python-multipart
+passlib
+bcrypt
